@@ -71,10 +71,10 @@ void UExecCalc_Damage::Execute_Implementation(const FGameplayEffectCustomExecuti
 	EvaluationParameters.TargetTags = TargetTags;
 	
 	// Get Damage Set by Caller Magnitude
-	float Damage = 0.f;
-	for (FGameplayTag DamageTypeTag : FWitchGameplayTags::Get().DamageTypes)
+	float Damage = 0.f;//这里遍历的是DamageTypesToResistance，具体机制是怎样的？
+	for (const TPair<FGameplayTag, FGameplayTag>& Pair  : FWitchGameplayTags::Get().DamageTypesToResistance)
 	{
-		const float DamageTypeValue = Spec.GetSetByCallerMagnitude(DamageTypeTag);
+		const float DamageTypeValue = Spec.GetSetByCallerMagnitude(Pair.Key);
 		Damage += DamageTypeValue;
 	}
 	
