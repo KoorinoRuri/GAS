@@ -37,7 +37,13 @@ void AWitchEnemy::BeginPlay()
 	Super::BeginPlay();
 	GetCharacterMovement()->MaxWalkSpeed = BaseWalkSpeed;
 	InitAbilityActorInfo();
-	UWitchAbilitySystemLibrary::GiveStartupAbilities(this, AbilitySystemComponent);
+	
+	if (HasAuthority())
+	{
+		//只能在服务端调用，因此需要在调用前检查权限
+		UWitchAbilitySystemLibrary::GiveStartupAbilities(this, AbilitySystemComponent);
+	}
+	
 	
 	//设置小部件控制器
 	if (UWitchUserWidget* WitchUserWidget = Cast<UWitchUserWidget>(HealthBar->GetUserWidgetObject()))
@@ -81,7 +87,12 @@ void AWitchEnemy::InitAbilityActorInfo()
 	AbilitySystemComponent->InitAbilityActorInfo(this,this);
 	Cast<UWitchAbilitySystemComponent>(AbilitySystemComponent)->AbilityActorInfoSet();
 	
-	InitializeDefaultAttributes();
+	if (HasAuthority())
+	{
+		//需要检查服务端权限
+		InitializeDefaultAttributes();
+	}
+	
 }
 
 void AWitchEnemy::InitializeDefaultAttributes() const

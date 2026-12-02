@@ -34,7 +34,7 @@ void AWitchPlayerController::PlayerTick(float DeltaTime)
 void AWitchPlayerController::ShowDamageNumber_Implementation(float DamageAmount, ACharacter* TargetCharacter, bool bBlockedHit, bool bCriticalHit)
 {
 	//IsValid检查是否为空指针，同时检查是否处于待销毁状态
-	if (IsValid(TargetCharacter) && DamageTextComponentClass)
+	if (IsValid(TargetCharacter) && DamageTextComponentClass && IsLocalController())
 	{
 		//这里第一个参数不能使用this，会无法显示出伤害飘字
 		UDamageTextComponent* DamageText = NewObject<UDamageTextComponent>(TargetCharacter, DamageTextComponentClass);

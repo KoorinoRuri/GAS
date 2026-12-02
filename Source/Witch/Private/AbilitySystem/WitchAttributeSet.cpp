@@ -215,8 +215,9 @@ void UWitchAttributeSet::ShowFloatingText(const FEffectProperties& Props, float 
 {
 	if (Props.SourceCharacter != Props.TargetCharacter)
 	{
-		//获得本地控制的玩家控制器
-		if (AWitchPlayerController* PC = Cast<AWitchPlayerController>(UGameplayStatics::GetPlayerController(Props.SourceCharacter, 0)))
+		//获得本地控制的玩家控制器，客户端调用时，注意需要获取该客户端的PlayerController，不然会出现伤害飘字只在服务端显示的bug
+		//SourceCharacter:发射火球的那个Character
+		if (AWitchPlayerController* PC = Cast<AWitchPlayerController>(Props.SourceCharacter->Controller))
 		{
 			PC->ShowDamageNumber(Damage, Props.TargetCharacter, bBlockedHit , bCriticalHit);
 		}
