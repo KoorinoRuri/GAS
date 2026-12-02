@@ -70,7 +70,7 @@ void UWitchProjectileSpell::SpawnProjectile(const FVector& ProjectileTargetLocat
 		for (auto& Pair : DamageTypes)
 		{
 			const float ScaledDamage = Pair.Value.GetValueAtLevel(GetAbilityLevel());
-			//“按调用者设置数值”
+			//“按调用者设置数值”，写入伤害类型，以及对应数值
 			UAbilitySystemBlueprintLibrary::AssignTagSetByCallerMagnitude(SpecHandle, Pair.Key, ScaledDamage);
 		}
 		

@@ -28,6 +28,8 @@ UWitchAttributeSet::UWitchAttributeSet()
 	IntelligenceDelegate.BindStatic(UWitchAttributeSet::GetIntelligenceAttribute);
 	TagsToAttributes.Add(GameplayTags.Attributes_Primary_Intelligence, IntelligenceDelegate);*/
 	
+	//将Tag 和 Attribute 关联起来
+	
 	//只需要函数名不需要括号，也就是函数地址
 	/* Primary Attributes */
 	TagsToAttributes.Add(GameplayTags.Attributes_Primary_Strength, GetStrengthAttribute);
@@ -46,6 +48,12 @@ UWitchAttributeSet::UWitchAttributeSet()
 	TagsToAttributes.Add(GameplayTags.Attributes_Secondary_ManaRegeneration, GetManaRegenerationAttribute);
 	TagsToAttributes.Add(GameplayTags.Attributes_Secondary_MaxHealth, GetMaxHealthAttribute);
 	TagsToAttributes.Add(GameplayTags.Attributes_Secondary_MaxMana, GetMaxManaAttribute);
+	
+	/* Resistance Attributes */
+	TagsToAttributes.Add(GameplayTags.Attributes_Resistance_Fire, GetFireResistanceAttribute);
+	TagsToAttributes.Add(GameplayTags.Attributes_Resistance_Lightning, GetLightningResistanceAttribute);
+	TagsToAttributes.Add(GameplayTags.Attributes_Resistance_Arcane, GetArcaneResistanceAttribute);
+	TagsToAttributes.Add(GameplayTags.Attributes_Resistance_Physical, GetPhysicalResistanceAttribute);
 	
 	
 	//等号左侧其实是一个变量，可以存储一个带有等号右侧这种签名的函数
@@ -67,6 +75,7 @@ void UWitchAttributeSet::GetLifetimeReplicatedProps(TArray<class FLifetimeProper
 	DOREPLIFETIME_CONDITION_NOTIFY(UWitchAttributeSet,Resilience,COND_None,REPNOTIFY_Always);
 	DOREPLIFETIME_CONDITION_NOTIFY(UWitchAttributeSet,Vigor,COND_None,REPNOTIFY_Always);
 	
+	//Secondary Attributes
 	DOREPLIFETIME_CONDITION_NOTIFY(UWitchAttributeSet,Armor,COND_None,REPNOTIFY_Always);
 	DOREPLIFETIME_CONDITION_NOTIFY(UWitchAttributeSet,ArmorPenetration,COND_None,REPNOTIFY_Always);
 	DOREPLIFETIME_CONDITION_NOTIFY(UWitchAttributeSet,BlockChance,COND_None,REPNOTIFY_Always);
@@ -77,6 +86,13 @@ void UWitchAttributeSet::GetLifetimeReplicatedProps(TArray<class FLifetimeProper
 	DOREPLIFETIME_CONDITION_NOTIFY(UWitchAttributeSet,ManaRegeneration,COND_None,REPNOTIFY_Always);
 	DOREPLIFETIME_CONDITION_NOTIFY(UWitchAttributeSet,Mana,COND_None,REPNOTIFY_Always);
 	DOREPLIFETIME_CONDITION_NOTIFY(UWitchAttributeSet,MaxMana,COND_None,REPNOTIFY_Always);
+	
+	//Resistance Attributes
+	DOREPLIFETIME_CONDITION_NOTIFY(UWitchAttributeSet,FireResistance,COND_None,REPNOTIFY_Always);
+	DOREPLIFETIME_CONDITION_NOTIFY(UWitchAttributeSet,LightningResistance,COND_None,REPNOTIFY_Always);
+	DOREPLIFETIME_CONDITION_NOTIFY(UWitchAttributeSet,ArcaneResistance,COND_None,REPNOTIFY_Always);
+	DOREPLIFETIME_CONDITION_NOTIFY(UWitchAttributeSet,PhysicalResistance,COND_None,REPNOTIFY_Always);
+	
 	
 }
 
@@ -289,4 +305,24 @@ void UWitchAttributeSet::OnRep_MaxHealth(const FGameplayAttributeData& OldMaxHea
 void UWitchAttributeSet::OnRep_MaxMana(const FGameplayAttributeData& OldMaxMana) const
 {
 	GAMEPLAYATTRIBUTE_REPNOTIFY(UWitchAttributeSet,MaxMana, OldMaxMana);
+}
+
+void UWitchAttributeSet::OnRep_FireResistance(const FGameplayAttributeData& OldFireResistance) const
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UWitchAttributeSet,FireResistance, OldFireResistance);
+}
+
+void UWitchAttributeSet::OnRep_LightningResistance(const FGameplayAttributeData& OldLightningResistance) const
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UWitchAttributeSet,LightningResistance, OldLightningResistance);
+}
+
+void UWitchAttributeSet::OnRep_ArcaneResistance(const FGameplayAttributeData& OldArcaneResistance) const
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UWitchAttributeSet,ArcaneResistance, OldArcaneResistance);
+}
+
+void UWitchAttributeSet::OnRep_PhysicalResistance(const FGameplayAttributeData& OldPhysicalResistance) const
+{
+	GAMEPLAYATTRIBUTE_REPNOTIFY(UWitchAttributeSet,PhysicalResistance, OldPhysicalResistance);
 }
