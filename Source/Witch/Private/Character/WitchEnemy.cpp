@@ -10,6 +10,9 @@
 #include "UI/Widget/WitchUserWidget.h"
 #include "Witch/Witch.h"
 #include "WitchGameplayTags.h"
+#include "AI/WitchAIController.h"
+#include "BehaviorTree/BehaviorTree.h"
+#include "BehaviorTree/BlackboardComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 
 AWitchEnemy::AWitchEnemy()
@@ -23,6 +26,18 @@ AWitchEnemy::AWitchEnemy()
 	
 	HealthBar = CreateDefaultSubobject<UWidgetComponent>("HealthBar");
 	HealthBar->SetupAttachment(GetRootComponent());
+}
+
+void AWitchEnemy::PossessedBy(AController* NewController)
+{
+	Super::PossessedBy(NewController);
+	
+	//AI只在服务端起作用？
+	if (!HasAuthority()) return;
+	WitchAIController = Cast<AWitchAIController>(NewController);
+	
+	WitchAIController->GetBlackboardComponent()->InitializeBlackboard(*BehaviorTree->BlackboardAsset);
+	WitchAIController->RunBehaviorTree(BehaviorTree);
 }
 
 

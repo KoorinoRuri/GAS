@@ -12,6 +12,8 @@
 
 
 class UWidgetComponent;
+class UBehaviorTree;
+class AWitchAIController;
 /**
  * 
  */
@@ -21,7 +23,7 @@ class WITCH_API AWitchEnemy : public AWitchCharacterBase, public IEnemyInterface
 	GENERATED_BODY()
 public:
 	AWitchEnemy();
-	
+	virtual void PossessedBy(AController* NewController) override;
 	
 	/* enemy interface*/
 	virtual void HighLightActor() override;
@@ -65,8 +67,11 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	TObjectPtr<UWidgetComponent> HealthBar;
 	
+	UPROPERTY(EditAnywhere, Category="AI")
+	TObjectPtr<UBehaviorTree> BehaviorTree;
 	
-	
+	UPROPERTY()
+	TObjectPtr<AWitchAIController> WitchAIController;
 private:
 	
 	
