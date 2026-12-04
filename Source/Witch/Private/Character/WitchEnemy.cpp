@@ -43,6 +43,10 @@ void AWitchEnemy::PossessedBy(AController* NewController)
 	
 	WitchAIController->GetBlackboardComponent()->InitializeBlackboard(*BehaviorTree->BlackboardAsset);
 	WitchAIController->RunBehaviorTree(BehaviorTree);
+	
+	WitchAIController->GetBlackboardComponent()->SetValueAsBool(FName("HitReacting"), false);
+	WitchAIController->GetBlackboardComponent()->SetValueAsBool(FName("RangedAttacker"), CharacterClass != ECharacterClass::Warrior);
+	
 }
 
 
@@ -50,6 +54,8 @@ void AWitchEnemy::HitReactTagChanged(const FGameplayTag CallbackTag, int32 NewCo
 {
 	bHitReacting = NewCount > 0;
 	GetCharacterMovement()->MaxWalkSpeed = bHitReacting ? 0.f : BaseWalkSpeed;
+	
+	WitchAIController->GetBlackboardComponent()->SetValueAsBool(FName("HitReacting"), bHitReacting);
 }
 
 void AWitchEnemy::BeginPlay()
